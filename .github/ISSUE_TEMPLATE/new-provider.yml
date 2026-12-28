@@ -1,0 +1,73 @@
+name: New Webhook Provider
+description: Request or claim a new built-in webhook provider adapter
+title: "[Provider]: "
+labels: ["enhancement", "provider"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new webhook provider! Please fill in the details below from the provider's official documentation so an adapter can be implemented accurately.
+
+  - type: input
+    id: provider-name
+    attributes:
+      label: Provider Name
+      description: Lowercase identifier and display name of the service (e.g. `linear`, `twilio`, `resend`).
+      placeholder: e.g. Linear (linear)
+    validations:
+      required: true
+
+  - type: input
+    id: docs-url
+    attributes:
+      label: Official Webhook Docs URL
+      description: Direct link to the provider's official webhook signature verification documentation.
+      placeholder: https://docs.example.com/webhooks/signatures
+    validations:
+      required: true
+
+  - type: dropdown
+    id: algorithm
+    attributes:
+      label: Signature Algorithm
+      description: Cryptographic algorithm and encoding used by the provider.
+      options:
+        - HMAC-SHA256 (hex)
+        - HMAC-SHA256 (Base64)
+        - HMAC-SHA1 (hex or Base64)
+        - HMAC-SHA512 (hex or Base64)
+        - Ed25519
+        - Other (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: headers
+    attributes:
+      label: Header Name(s) & Format
+      description: Exact HTTP header name(s), prefixes, and formatting used for signatures and timestamps.
+      placeholder: |
+        - Signature header: `x-example-signature` (`sha256=<hex>`)
+        - Timestamp header (if any): `x-example-timestamp` (Unix seconds)
+    validations:
+      required: true
+
+  - type: textarea
+    id: replay-protection
+    attributes:
+      label: Replay Protection & Signed Payload Format
+      description: How the signed message is constructed (e.g. `${timestamp}.${rawBody}`) and whether timestamp tolerance or secret rotation is supported.
+      placeholder: |
+        - Signed payload: `${timestamp}.${rawBody}`
+        - Timestamp format: Unix seconds
+        - Secret rotation: Yes/No
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: claim
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to implement this provider adapter and open a PR (see CONTRIBUTING.md)
+          required: false
